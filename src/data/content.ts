@@ -5,8 +5,7 @@
 export const siteConfig = {
   name: "Caio Driver",
   title: "Caio Driver",
-  description:
-    "Caio Driver is a writer working at the intersection of memory, landscape, and the interior life.",
+  description: "Caio Driver is a writer",
   url: "https://caiodriver.com",
   ogImage: "/images/og.jpg",
 };
@@ -55,6 +54,7 @@ export const about = {
 export type Work = {
   id: string;
   title: string;
+  outlet?: string;
   year: string;
   description: string;
   link?: { label: string; href: string };
@@ -74,6 +74,7 @@ export const workSections: WorkSection[] = [
       {
         id: "denim-heart",
         title: "Denim Heart",
+        outlet: "Witness",
         year: "2023",
         description:
           "Harnan Samson has a bunch of socks and one eye. He works at a convenience store off the 21st South freeway in Salt Lake City.",
@@ -91,6 +92,7 @@ export const workSections: WorkSection[] = [
       {
         id: "chasing-fire",
         title: "Chasing Fire",
+        outlet: "North American Review",
         year: "2022",
         description:
           "In early August we are in western Idaho chasing lightning bolts that always beat us to the ground.",
@@ -106,8 +108,16 @@ export const workSections: WorkSection[] = [
     title: "reviews",
     works: [
       {
+        id: "against-the-good-story",
+        title: "Against the Good Story: Dog Days by Emily LaBarge",
+        outlet: "ZYZZYVA",
+        year: "forthcoming",
+        description: "",
+      },
+      {
         id: "working-fires",
         title: "Working Fires: A Look Inside the Life of Hotshots",
+        outlet: "ZYZZYVA",
         year: "2026",
         description:
           "Three memoirs about wildland firefighters, read against the backdrop of the Lahaina, Palisades, and Eaton fires.",
@@ -119,6 +129,7 @@ export const workSections: WorkSection[] = [
       {
         id: "kafka-gaze",
         title: "A Kafka Gaze: 'Animal Stories' by Kate Zambreno",
+        outlet: "ZYZZYVA",
         year: "2025",
         description:
           "On Zambreno's collection, and on the moments of recognition between humans and captive animals.",
@@ -131,12 +142,54 @@ export const workSections: WorkSection[] = [
         id: "hr-1586",
         title:
           "H.R. 1586, Forest Protection and Wildland Firefighter Safety Act of 2023",
+        outlet: "The Drift",
         year: "2023",
         description:
           "On a federal dispute over fire retardant near waterways, and how it has overshadowed the harder question of what wildland firefighters are paid.",
         link: {
           label: "Read",
           href: "https://www.thedriftmag.com/mention/summer-2023/",
+        },
+      },
+    ],
+  },
+  {
+    id: "audio",
+    title: "audio",
+    works: [
+      {
+        id: "bay-area-museums",
+        title: "Facing Headwinds, Bay Area Museums Adapt",
+        outlet: "KQED Forum",
+        year: "2026",
+        description: "",
+        link: {
+          label: "Listen",
+          href: "https://www.kqed.org/forum/2010101913923/facing-headwinds-bay-area-museums-adapt",
+        },
+      },
+      {
+        id: "amy-goodman",
+        title:
+          "Amy Goodman Wants Corporate Media to 'Steal This Story, Please!'",
+        outlet: "KQED Forum",
+        year: "2026",
+        description: "",
+        link: {
+          label: "Listen",
+          href: "https://www.kqed.org/forum/2010101913532/amy-goodman-wants-corporate-media-to-steal-this-story-please",
+        },
+      },
+      {
+        id: "sf-pedestrian-safety",
+        title:
+          "San Francisco Has Tried to Make its Streets Safer for Pedestrians – Has it Worked?",
+        outlet: "KQED Forum",
+        year: "2026",
+        description: "",
+        link: {
+          label: "Listen",
+          href: "https://www.kqed.org/forum/2010101913450/san-francisco-has-tried-to-make-its-streets-safer-for-pedestrians-has-it-worked",
         },
       },
     ],
