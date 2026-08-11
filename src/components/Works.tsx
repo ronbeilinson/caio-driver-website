@@ -5,7 +5,7 @@ export default function Works() {
   return (
     <div>
       <div className="px-8 pt-10 flex justify-center">
-        <div className="relative w-200 aspect-[4/2] overflow-hidden">
+        <div className="relative w-[840px] aspect-[4/2] overflow-hidden">
           <Image
             src="/images/rustic-land.png"
             alt=""
@@ -16,7 +16,7 @@ export default function Works() {
         </div>
       </div>
 
-      <div className="px-8 py-20 max-w-3xl mx-auto">
+      <div className="px-8 py-20 max-w-[788px] mx-auto">
         {workSections.map((section, si) => (
           <div key={section.id} className={si > 0 ? "mt-2" : ""}>
             {/* Section label extends into a hairline — like a chapter opening */}
@@ -49,6 +49,9 @@ export default function Works() {
                       <div className="flex items-start justify-between gap-8">
                         <h2 className="font-sans font-semibold text-xl md:text-2xl text-ink leading-snug">
                           {work.title}
+                          {work.outlet && (
+                            <span className="font-normal text-ink-light text-[18px] md:text-[22px]"> {work.outlet}</span>
+                          )}
                         </h2>
                         <span className="font-sans text-xs text-ink-light whitespace-nowrap shrink-0 mt-1">
                           {work.year}
@@ -56,7 +59,7 @@ export default function Works() {
                       </div>
                       {work.link && (
                         <span className="mt-2 inline-block font-sans text-xs text-ink-light md:opacity-0 md:group-hover:opacity-100 md:transition-opacity">
-                          {work.link.label} ↗︎
+                          {work.link.label} ↗
                         </span>
                       )}
                     </Tag>

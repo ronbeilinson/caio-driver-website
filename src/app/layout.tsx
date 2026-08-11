@@ -21,6 +21,12 @@ export const metadata: Metadata = {
   title: siteConfig.title,
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
+  icons: {
+    icon: [
+      { url: "/images/window.ico", media: "(prefers-color-scheme: light)" },
+      { url: "/images/window-white.ico", media: "(prefers-color-scheme: dark)" },
+    ],
+  },
   openGraph: {
     title: siteConfig.title,
     description: siteConfig.description,
@@ -31,10 +37,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" className={`${cormorant.variable} ${geist.variable}`}>
-      <body className="min-h-screen antialiased bg-paper text-ink">{children}</body>
+      <body className="min-h-screen antialiased bg-paper text-ink">
+        {children}
+      </body>
     </html>
   );
 }
