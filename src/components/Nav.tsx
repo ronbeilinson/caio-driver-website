@@ -2,9 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { siteConfig, nav } from "@/data/content";
+import type { NavLink } from "@/sanity/content";
 
-export default function Nav() {
+type Props = {
+  siteName: string;
+  links: NavLink[];
+};
+
+export default function Nav({ siteName, links }: Props) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -14,11 +19,11 @@ export default function Nav() {
           href="/"
           className="font-sans font-semibold text-base text-ink hover:text-ink-light transition-colors"
         >
-          {siteConfig.name}
+          {siteName}
         </Link>
 
         <nav className="hidden md:flex gap-8">
-          {nav.links.map((l) => (
+          {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
@@ -47,7 +52,7 @@ export default function Nav() {
           >
             home
           </Link>
-          {nav.links.map((l) => (
+          {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}

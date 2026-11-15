@@ -1,14 +1,16 @@
 import Image from "next/image";
-import { workSections } from "@/data/content";
+import { getWorkPage } from "@/sanity/content";
 
-export default function Works() {
+export default async function Works() {
+  const { heroImage, heroAlt, sections } = await getWorkPage();
+
   return (
     <div>
       <div className="px-8 pt-10 flex justify-center">
         <div className="relative w-[840px] aspect-[4/2] overflow-hidden">
           <Image
-            src="/images/rustic-land.png"
-            alt=""
+            src={heroImage}
+            alt={heroAlt}
             fill
             className="object-cover"
             priority
@@ -17,9 +19,8 @@ export default function Works() {
       </div>
 
       <div className="px-8 py-20 max-w-[788px] mx-auto">
-        {workSections.map((section, si) => (
-          <div key={section.id} className={si > 0 ? "mt-2" : ""}>
-            {/* Section label extends into a hairline — like a chapter opening */}
+        {sections.map((section, si) => (
+          <div key={section.title} className={si > 0 ? "mt-2" : ""}>
             <div
               className={`flex items-center gap-5 ${section.works.length === 1 ? "mb-5" : "mb-10"}`}
             >
@@ -31,16 +32,17 @@ export default function Works() {
 
             <div>
               {section.works.map((work, wi) => {
-                const Tag = work.link ? "a" : "div";
-                const linkProps = work.link
+                const hasLink = Boolean(work.linkHref);
+                const Tag = hasLink ? "a" : "div";
+                const linkProps = hasLink
                   ? {
-                      href: work.link.href,
+                      href: work.linkHref,
                       target: "_blank" as const,
                       rel: "noopener noreferrer",
                     }
                   : {};
                 return (
-                  <div key={work.id}>
+                  <div key={`${work.title}-${wi}`}>
                     {wi > 0 && <div className="h-px bg-rule" />}
                     <Tag
                       {...linkProps}
@@ -57,9 +59,9 @@ export default function Works() {
                           {work.year}
                         </span>
                       </div>
-                      {work.link && (
+                      {hasLink && work.linkLabel && (
                         <span className="mt-2 inline-block font-sans text-xs text-ink-light md:opacity-0 md:group-hover:opacity-100 md:transition-opacity">
-                          {work.link.label} ↗
+                          {work.linkLabel} ↗
                         </span>
                       )}
                     </Tag>

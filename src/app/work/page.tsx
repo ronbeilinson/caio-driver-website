@@ -1,4 +1,4 @@
-import Nav from "@/components/Nav";
+import SiteNav from "@/components/SiteNav";
 import Works from "@/components/Works";
 import Footer from "@/components/Footer";
 
@@ -9,7 +9,7 @@ export const metadata = {
 export default function WorkPage() {
   return (
     <>
-      <Nav />
+      <SiteNav />
       <main>
         <Works />
       </main>

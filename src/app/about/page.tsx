@@ -1,4 +1,4 @@
-import Nav from "@/components/Nav";
+import SiteNav from "@/components/SiteNav";
 import About from "@/components/About";
 
 export const metadata = {
@@ -8,7 +8,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <>
-      <Nav />
+      <SiteNav />
       <main>
         <About />
       </main>

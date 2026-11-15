@@ -33,6 +33,10 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# local-only scripts with hardcoded secrets
+*.local.ts
+*.local.js
+
 # vercel
 .vercel
 

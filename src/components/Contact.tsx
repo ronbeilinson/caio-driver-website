@@ -1,23 +1,24 @@
-import { contact } from "@/data/content";
+import { getSiteSettings } from "@/sanity/content";
 
-export default function Contact() {
+export default async function Contact() {
+  const { contactEmail, social } = await getSiteSettings();
+
   return (
     <section id="contact" className="px-8 py-24 max-w-5xl mx-auto">
       <div className="border-t border-rule pt-16 grid md:grid-cols-[1fr_2fr] gap-12 md:gap-20">
-        {/* Label */}
         <p className="font-sans text-sm text-ink-light">contact</p>
 
         <div>
           <a
-            href={`mailto:${contact.email}`}
+            href={`mailto:${contactEmail}`}
             className="font-serif italic text-2xl md:text-3xl text-ink underline underline-offset-4 decoration-rule hover:decoration-ink transition-colors"
           >
-            {contact.email}
+            {contactEmail}
           </a>
 
-          {contact.social.length > 0 && (
+          {social.length > 0 && (
             <div className="mt-8 flex gap-6">
-              {contact.social.map((s) => (
+              {social.map((s) => (
                 <a
                   key={s.label}
                   href={s.href}

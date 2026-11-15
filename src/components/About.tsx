@@ -1,13 +1,18 @@
 import Image from "next/image";
-import { about, contact } from "@/data/content";
+import { getAboutPage, getSiteSettings } from "@/sanity/content";
 
-export default function About() {
+export default async function About() {
+  const [about, settings] = await Promise.all([
+    getAboutPage(),
+    getSiteSettings(),
+  ]);
+
   return (
     <div className="px-8 pt-16 pb-24 max-w-5xl mx-auto">
       <div className="flex flex-col sm:flex-row gap-10 items-start">
         <div className="relative w-52 h-52 mx-auto sm:-ml-4 sm:w-[20rem] sm:h-[26rem] md:w-[22rem] md:h-[28rem] shrink-0 overflow-hidden">
           <Image
-            src="/images/headshot.png"
+            src={about.photo}
             alt={about.photoAlt}
             fill
             className="object-cover object-top grayscale mix-blend-multiply"
@@ -28,7 +33,7 @@ export default function About() {
                     {" "}
                     I am reachable{" "}
                     <a
-                      href={`mailto:${contact.email}`}
+                      href={`mailto:${settings.contactEmail}`}
                       className="underline underline-offset-2 hover:text-ink-light transition-colors"
                     >
                       here
